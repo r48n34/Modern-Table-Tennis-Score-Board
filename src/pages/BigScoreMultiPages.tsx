@@ -14,7 +14,7 @@ function BigScoreMultiPages() {
             <Container fluid>
                 <Grid>
                     {["aa", "bb", "cc", "dd"].map(v => (
-                        <Grid.Col span={{ base: 12, md: 12, lg: 6 }}>
+                        <Grid.Col key={v} span={{ base: 12, md: 12, lg: 6 }}>
                             <Card shadow="sm" padding="lg" radius="md" withBorder>
                                 <BigScoreBoard
                                     showTitle={false}

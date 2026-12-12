@@ -51,11 +51,18 @@ export default defineConfig(({ command }) => {
                     }
                 })
             ],
-            esbuild: {
-                drop: ['console', 'debugger'],
-            },
             build: {
                 sourcemap: false,
+                rolldownOptions: {
+                    output: {
+                        minify: {
+                            compress: {
+                                dropConsole: true,
+                                dropDebugger: true,
+                            },
+                        },
+                    },
+                },
             }
         }
     }
