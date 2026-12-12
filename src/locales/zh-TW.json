@@ -38,7 +38,9 @@
     "serve": "發球",
     "deuce": "平手",
     "freeText": "備註文字",
-    "startNextMatch": "開始下一場"
+    "startNextMatch": "開始下一場",
+    "leftWin": "左方獲勝",
+    "rightWin": "右方獲勝"
   },
   "footer": {
     "roadmapEn": "Roadmap (Eng)",

@@ -6,7 +6,8 @@ import { EmblaCarouselType } from "embla-carousel";
 import { useLocalStorage } from '@mantine/hooks';
 import { useTranslation } from 'react-i18next';
 
-import { IconArrowsExchange, IconArrowsExchange2, IconBounceLeft, IconBounceRight, IconCategory, IconPingPong, IconPlayerPauseFilled, IconPlayerPlayFilled, IconPlayerTrackNextFilled, IconRepeat, IconServerCog, IconShare, IconSwords, IconZoomReset } from "@tabler/icons-react";
+import { IconArrowsExchange, IconArrowsExchange2, IconBounceLeft, IconBounceRight, IconCategory, IconChevronLeft, IconChevronRight, IconPingPong, IconPlayerPauseFilled, IconPlayerPlayFilled, IconPlayerTrackNextFilled, IconRepeat, IconServerCog, IconShare, IconSwords, IconTrophy, IconZoomReset } from "@tabler/icons-react";
+import winnerClasses from "../style/WinnerBadge.module.css";
 import { determineWhoServe, determineWhoWin } from "../utils/tableTennisUtils";
 import { ScoreObject } from "../interface/tableTennisInterface";
 import ColorToggleBtn from "./common/ColorToggleBtn";
@@ -450,12 +451,20 @@ function BigScoreBoard({ showTitle = true, showRoadmap = true, uid = "", showsCo
 
                 <Grid mt={16}>
                     <Grid.Col span={{ base: 6, md: 5, lg: 5 }} order={{ base: 2, md: 1, lg: 1 }}>
-                        <ScoreDrag
-                            initialSlide={initialScoresRef.current.leftPlayerScore}
-                            changeScore={changeScore}
-                            player="leftPlayerScore"
-                            setEmbla={setEmblaLeftScore}
-                        />
+                        <Box
+                            className={
+                                whoWin === "< Left Win"
+                                    ? `${winnerClasses.scoreCardSlot} ${winnerClasses.winnerCard}`
+                                    : winnerClasses.scoreCardSlot
+                            }
+                        >
+                            <ScoreDrag
+                                initialSlide={initialScoresRef.current.leftPlayerScore}
+                                changeScore={changeScore}
+                                player="leftPlayerScore"
+                                setEmbla={setEmblaLeftScore}
+                            />
+                        </Box>
                         {isCurrentFirstPlayerServe
                             && (
                                 <Badge color="blue" size="lg" mt={2} tt="none">
@@ -499,19 +508,45 @@ function BigScoreBoard({ showTitle = true, showRoadmap = true, uid = "", showsCo
 
                         <MatchTimer ref={timerRef} hasWinner={whoWin !== ""} />
 
-                        <Text ta="center" fz={32} fw={400}>
-                            {whoWin}
-                        </Text>
+                        {whoWin !== "" && (
+                            <Box className={winnerClasses.wrapper}>
+                                <Box
+                                    key={whoWin}
+                                    className={winnerClasses.badge}
+                                    role="status"
+                                    aria-live="polite"
+                                >
+                                    {whoWin === "< Left Win" && (
+                                        <IconChevronLeft size={16} stroke={2.4} className={winnerClasses.arrowLeft} />
+                                    )}
+                                    <IconTrophy size={16} stroke={2} className={winnerClasses.trophy} />
+                                    <span>
+                                        {whoWin === "< Left Win" ? t('game.leftWin') : t('game.rightWin')}
+                                    </span>
+                                    {whoWin === "Right Win >" && (
+                                        <IconChevronRight size={16} stroke={2.4} className={winnerClasses.arrowRight} />
+                                    )}
+                                </Box>
+                            </Box>
+                        )}
 
                     </Grid.Col>
 
                     <Grid.Col span={{ base: 6, md: 5, lg: 5 }} order={{ base: 3, md: 3, lg: 3 }}>
-                        <ScoreDrag
-                            initialSlide={initialScoresRef.current.rightPlayerScore}
-                            changeScore={changeScore}
-                            player="rightPlayerScore"
-                            setEmbla={setEmblaRightScore}
-                        />
+                        <Box
+                            className={
+                                whoWin === "Right Win >"
+                                    ? `${winnerClasses.scoreCardSlot} ${winnerClasses.winnerCard}`
+                                    : winnerClasses.scoreCardSlot
+                            }
+                        >
+                            <ScoreDrag
+                                initialSlide={initialScoresRef.current.rightPlayerScore}
+                                changeScore={changeScore}
+                                player="rightPlayerScore"
+                                setEmbla={setEmblaRightScore}
+                            />
+                        </Box>
                         {!isCurrentFirstPlayerServe
                             && (
                                 <Group justify="flex-end">

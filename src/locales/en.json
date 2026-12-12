@@ -38,7 +38,9 @@
     "serve": "Serve",
     "deuce": "Deuce",
     "freeText": "Free Text",
-    "startNextMatch": "Start Next Match"
+    "startNextMatch": "Start Next Match",
+    "leftWin": "Left Win",
+    "rightWin": "Right Win"
   },
   "footer": {
     "roadmapEn": "Roadmap (Eng)",

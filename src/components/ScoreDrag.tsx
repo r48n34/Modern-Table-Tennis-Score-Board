@@ -58,6 +58,7 @@ const ScoreDrag = memo(function ScoreDrag({
                 emblaOptions={EMBLA_OPTIONS}
                 initialSlide={initialSlideScore}
                 slideGap="md"
+                includeGapInSize={false}
                 getEmblaApi={setEmbla ?? NOOP}
                 orientation="vertical"
                 height={height}

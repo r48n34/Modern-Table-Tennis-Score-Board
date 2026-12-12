@@ -38,7 +38,9 @@
     "serve": "サービス",
     "deuce": "デuce",
     "freeText": "自由入力",
-    "startNextMatch": "次のマッチを開始"
+    "startNextMatch": "次のマッチを開始",
+    "leftWin": "左の勝利",
+    "rightWin": "右の勝利"
   },
   "footer": {
     "roadmapEn": "ロードマップ (英)",

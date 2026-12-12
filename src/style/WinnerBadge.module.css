@@ -1,0 +1,158 @@
+.wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  white-space: nowrap;
+  user-select: none;
+  animation: winnerPop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  background: linear-gradient(135deg, #fff9db 0%, #ffe8cc 100%);
+  color: #b45309;
+  border: 1px solid rgba(240, 140, 0, 0.35);
+  box-shadow:
+    0 4px 14px rgba(245, 159, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+  @mixin dark {
+    background: linear-gradient(135deg, rgba(250, 176, 5, 0.18) 0%, rgba(247, 103, 7, 0.24) 100%);
+    color: #ffd43b;
+    border: 1px solid rgba(255, 212, 59, 0.38);
+    box-shadow:
+      0 4px 18px rgba(250, 176, 5, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+}
+
+.trophy {
+  flex-shrink: 0;
+  color: #f08c00;
+
+  @mixin dark {
+    color: #ffd43b;
+  }
+}
+
+.arrowLeft {
+  flex-shrink: 0;
+  animation: nudgeLeft 1.6s ease-in-out infinite;
+}
+
+.arrowRight {
+  flex-shrink: 0;
+  animation: nudgeRight 1.6s ease-in-out infinite;
+}
+
+@keyframes winnerPop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes nudgeLeft {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes nudgeRight {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+.scoreCardSlot :global(.mantine-Carousel-viewport) {
+  border-radius: var(--mantine-radius-md);
+  transition: box-shadow 300ms ease;
+}
+
+.scoreCardSlot :global(.mantine-Card-root) {
+  transition: border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.scoreCardSlot :global(.mantine-Text-root) {
+  transition: text-shadow 300ms ease, color 300ms ease;
+}
+
+.winnerCard :global(.mantine-Carousel-viewport) {
+  border-radius: var(--mantine-radius-md);
+  animation: neonPulseLight 2.4s ease-in-out infinite;
+
+  @mixin dark {
+    animation: neonPulseDark 2.4s ease-in-out infinite;
+  }
+}
+
+.winnerCard :global(.mantine-Card-root) {
+  border-color: #f59f00;
+  box-shadow: inset 0 0 22px rgba(250, 176, 5, 0.14);
+
+  @mixin dark {
+    border-color: #ffd43b;
+    box-shadow: inset 0 0 28px rgba(255, 212, 59, 0.16);
+  }
+}
+
+.winnerCard :global(.mantine-Text-root) {
+  text-shadow: 0 0 18px rgba(245, 159, 0, 0.35);
+
+  @mixin dark {
+    color: #fff3bf;
+    text-shadow:
+      0 0 14px rgba(255, 212, 59, 0.6),
+      0 0 32px rgba(250, 176, 5, 0.35);
+  }
+}
+
+@keyframes neonPulseLight {
+  0%, 100% {
+    box-shadow:
+      0 0 6px rgba(245, 159, 0, 0.55),
+      0 0 18px rgba(250, 176, 5, 0.35),
+      0 0 34px rgba(247, 103, 7, 0.18);
+  }
+  50% {
+    box-shadow:
+      0 0 10px rgba(245, 159, 0, 0.78),
+      0 0 26px rgba(250, 176, 5, 0.5),
+      0 0 46px rgba(247, 103, 7, 0.28);
+  }
+}
+
+@keyframes neonPulseDark {
+  0%, 100% {
+    box-shadow:
+      0 0 8px rgba(255, 212, 59, 0.7),
+      0 0 22px rgba(250, 176, 5, 0.45),
+      0 0 42px rgba(247, 103, 7, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 12px rgba(255, 212, 59, 0.95),
+      0 0 32px rgba(250, 176, 5, 0.65),
+      0 0 58px rgba(247, 103, 7, 0.38);
+  }
+}
