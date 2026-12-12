@@ -1,52 +1,73 @@
 import { Carousel } from '@mantine/carousel';
 import { Box, Card, Text, Stack } from '@mantine/core';
 import { EmblaCarouselType } from 'embla-carousel';
-import { useMemo } from 'react';
+import { memo, useCallback, useMemo, useRef } from 'react';
+
+export type ScoreField =
+    | "leftPlayerScore"
+    | "leftPlayerMatchScore"
+    | "rightPlayerScore"
+    | "rightPlayerMatchScore";
 
 type ScoreDragProps = {
-    changeScore?: Function;
-    maxScore?: number
+    changeScore?: (score: number, player: ScoreField) => void;
+    maxScore?: number;
     height?: number;
     initialSlide: number;
     fontSize?: number;
-    player: string;
+    player: ScoreField;
     setEmbla?: (embla: EmblaCarouselType) => void;
-}
+};
 
-function ScoreDrag({ changeScore, player = "", maxScore = 50, height = 350, initialSlide = 0, fontSize = 9, setEmbla }: ScoreDragProps) {
+const EMBLA_OPTIONS = { align: 'end' } as const;
+const FULL_SIZE_STYLE = { height: "100%", width: "100%", minHeight: "100%" } as const;
+const NOOP = () => { };
 
-    const initialSlideScore = useMemo(() => initialSlide, []);
+const ScoreDrag = memo(function ScoreDrag({
+    changeScore,
+    player,
+    maxScore = 50,
+    height = 350,
+    initialSlide = 0,
+    fontSize = 9,
+    setEmbla,
+}: ScoreDragProps) {
+    const initialSlideScore = useRef(initialSlide).current;
 
-    function changeSlice(e: number) {
-        !!changeScore && changeScore(e, player)
-    }
+    const handleSlideChange = useCallback((slide: number) => {
+        changeScore?.(slide, player);
+    }, [changeScore, player]);
+
+    const slides = useMemo(() => (
+        Array.from({ length: maxScore }, (_, v) => (
+            <Carousel.Slide key={v} style={FULL_SIZE_STYLE}>
+                <Card shadow="sm" padding="md" radius="md" withBorder style={FULL_SIZE_STYLE}>
+                    <Stack align="center" justify='center' h={"100%"}>
+                        <Text fz={fontSize + "vw"}>
+                            {v}
+                        </Text>
+                    </Stack>
+                </Card>
+            </Carousel.Slide>
+        ))
+    ), [maxScore, fontSize]);
 
     return (
         <Box w={"100%"} p={4}>
             <Carousel
-                emblaOptions={{ align: 'end' }}
+                emblaOptions={EMBLA_OPTIONS}
                 initialSlide={initialSlideScore}
                 slideGap="md"
-                getEmblaApi={!!setEmbla ? setEmbla : () => { }}
+                getEmblaApi={setEmbla ?? NOOP}
                 orientation="vertical"
                 height={height}
                 withControls={false}
-                onSlideChange={(e: number) => changeSlice(e)}
+                onSlideChange={handleSlideChange}
             >
-                {[...Array(maxScore)].map((_, i) => i).map(v => (
-                    <Carousel.Slide key={v} style={{ height: "100%", width: "100%", minHeight: "100%" }}>
-                        <Card shadow="sm" padding="md" radius="md" withBorder style={{ height: "100%", width: "100%", minHeight: "100%" }}>
-                            <Stack align="center" justify='center' h={"100%"}>
-                                <Text fz={fontSize + "vw"}>
-                                    {v}
-                                </Text>
-                            </Stack>
-                        </Card>
-                    </Carousel.Slide>
-                ))}
+                {slides}
             </Carousel>
         </Box>
-    )
-}
+    );
+});
 
-export default ScoreDrag
+export default ScoreDrag;

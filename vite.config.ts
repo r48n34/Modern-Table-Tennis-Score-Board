@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { tabToComponents } from "tab-to-components";
 import react from '@vitejs/plugin-react'
 import Sitemap from 'vite-plugin-sitemap'
 
@@ -7,6 +8,7 @@ export default defineConfig(({ command }) => {
     if (command === 'serve') { // dev
         return {
             plugins: [
+                tabToComponents(),
                 react()
             ],
             build: {

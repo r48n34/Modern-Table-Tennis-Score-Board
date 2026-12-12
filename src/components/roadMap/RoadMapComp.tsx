@@ -18,11 +18,8 @@ function RoadMapComp({ lang = "en" }: RoadMapCompProps) {
                 <BackBtn />
             </Group>
 
-            <Text ta="center" fz="xl" fw={300}>
+            <Text ta="center" fz="xl" fw={300} mb={12}>
                 Table Tennis Training Roadmap
-            </Text>
-            <Text ta="center" mb={12} fz="sm" fw={300} c="dimmed">
-                Updated at: 12/02/2025
             </Text>
 
             <Card shadow="sm" padding="lg" radius="md" withBorder>
